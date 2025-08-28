@@ -1,0 +1,17 @@
+{
+  "name": "proyectomod5",
+  "version": "1.0.0",
+  "description": "Proyecto Final Moduo 5",
+  "license": "ISC",
+  "author": "Martin Garcia Rodriguez",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.14.3"
+  }
+}

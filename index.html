@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- Tus scripts se cargan con defer para asegurar que el DOM exista -->
+    <script src="index.js" defer></script>
+    <script src="scripts.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <title>Proyecto Final Módulo 5</title>
+</head>
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark pb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand text-primary mx-5" href="#">Industrias Camerino</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    <!-- Corrijo href inválidos "#>" a "#" -->
+                    <a class="nav-link" href="#">Nosotros</a>
+                    <a class="nav-link" href="#">Visión y Misión</a>
+                    <a class="nav-link" href="#">Únete a Nosotros</a>
+                    <a class="nav-link" href="#">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<body>
+    <br><br><br>
+
+    <div class="row">
+        <div class="col-4 mx-5 px-2 py-5">
+            <p class="fs-1 fw-bold">¡Bienvenido a Industrias Camerino!</p>
+            <h4 class="pt-5 text-wrap">
+                Esta es la plataforma para lectura, carga, actualización y eliminación de registros de
+                empleados de Industrias Camerino, la industria más importante de Ciudad Peluche y de la República
+                Mexicana.
+            </h4>
+            <br>
+            <h4>Cualquier error, por favor culpar a Ludovico... Él es el que programó esto.</h4>
+        </div>
+
+        <div class="container block col px-5 mx-5">
+            <div class="container tabs">
+                <button class="tab active" data-tab="content1">Consultar</button>
+                <button class="tab" data-tab="content2">Ingresar</button>
+                <button class="tab" data-tab="content3">Actualizar</button>
+                <button class="tab" data-tab="content4">Borrar</button>
+            </div>
+
+            <!-- CONSULTAR -->
+            <div id="content1" class="tab-content active bg-dark text-white">
+                <h5>Inserta el número del empleado que quieres buscar.</h5>
+                <br>
+                <form id="get-form" class="mb-3">
+                    <label for="emp_no" class="form-label">Número de Empleado<span
+                            class="highlight-letter">*</span></label>
+                    <input id="emp_no" class="form-control" type="text" placeholder="Por Ejemplo: 10000" required />
+                    <br>
+                    <button type="submit" class="btn btn-info">Consultar</button>
+                    <button id="get-clear" type="button" class="btn btn-secondary">Limpiar</button>
+                </form>
+
+                <!-- Aquí se mostrarán los resultados de la consulta -->
+
+                <div id="get-result" class="mt-4" style="display: none;">
+                    <h5>Resultado de la consulta:</h5>
+                    <pre id="get-result-content" class="bg-light text-dark p-3 rounded"></pre>
+
+                </div>
+
+            </div>
+
+            <!-- INGRESAR -->
+            <div id="content2" class="tab-content bg-dark text-white">
+                <h5>Inserta los datos del empleado nuevo.</h5>
+                <br>
+                <form id="post-form" class="mb-3">
+                    <label for="post-emp_no" class="form-label">Número de Empleado<span
+                            class="highlight-letter">*</span></label>
+                    <input id="post-emp_no" class="form-control" type="text" placeholder="Por Ejemplo: 10000"
+                        required />
+                    <br>
+                    <label for="post-first_name" class="form-label">Nombre<span
+                            class="highlight-letter">*</span></label>
+                    <input id="post-first_name" class="form-control" type="text" required />
+                    <br>
+                    <label for="post-last_name" class="form-label">Apellido<span
+                            class="highlight-letter">*</span></label>
+                    <input id="post-last_name" class="form-control" type="text" required />
+                    <br>
+                    <label for="post-gender" class="form-label">Género<span class="highlight-letter">*</span></label>
+                    <select id="post-gender" class="form-select" aria-label="Default select example" required>
+                        <option value="" selected>Selecciona el género apropiado.</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                    </select>
+                    <br>
+                    <label for="post-hire_date" class="form-label">Fecha de Ingreso<span
+                            class="highlight-letter">*</span></label>
+                    <input id="post-hire_date" class="form-control" type="date" required />
+                    <br>
+                    <label for="post-birth_date" class="form-label">Fecha de Nacimiento<span
+                            class="highlight-letter">*</span></label>
+                    <!-- Corrijo id: antes era post-birth_datee -->
+                    <input id="post-birth_date" class="form-control" type="date" required />
+                    <br>
+                    <button type="submit" class="btn btn-info">Agregar</button>
+                </form>
+                <div>
+                    <h5 id="post-result" class="bg-dark text-success" style="display: none;">Empleado agregado
+                        exitosamente.</h5>
+                </div>
+            </div>
+
+            <!-- ACTUALIZAR -->
+            <div id="content3" class="tab-content bg-dark text-white">
+                <h5>Inserta el número del empleado que quieres modificar.</h5>
+                <br>
+                <form id="put-check-form" class="mb-3">
+                    <label for="put-check-emp_no" class="form-label">Número de Empleado<span
+                            class="highlight-letter">*</span></label>
+                    <input id="put-check-emp_no" class="form-control" type="text" placeholder="Por Ejemplo: 10000"
+                        required />
+                    <br>
+                    <button type="submit" class="btn btn-info">Buscar</button>
+                    <button id="put-check-clear" type="button" class="btn btn-secondary">Limpiar</button>
+                </form>
+                <br>
+
+                <form id="put-form" class="mb-3" style="display: none;">
+                    <h5>Modifica los datos deseados.</h5>
+                    <br>
+                    <label for="put-emp_no" class="form-label">Número de Empleado<span
+                            class="highlight-letter">*</span></label>
+                    <input id="put-emp_no" class="form-control bg-secondary" type="text"
+                        placeholder="Por Ejemplo: 10000" disabled />
+                    <div id="put-emp_no-help" class="form-text text-white">El número de empleado no puede ser
+                        modificado.</div>
+
+                    <br>
+                    <label for="put-first_name" class="form-label">Nombre<span class="highlight-letter">*</span></label>
+                    <input id="put-first_name" class="form-control" type="text" required />
+                    <br>
+                    <label for="put-last_name" class="form-label">Apellido<span
+                            class="highlight-letter">*</span></label>
+                    <input id="put-last_name" class="form-control" type="text" required />
+                    <br>
+                    <label for="put-gender" class="form-label">Género<span class="highlight-letter">*</span></label>
+                    <select id="put-gender" class="form-select" aria-label="Default select example" required>
+                        <option value="" selected>Selecciona el género apropiado.</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                    </select>
+                    <br>
+                    <label for="put-hire-date" class="form-label">Fecha de Ingreso<span
+                            class="highlight-letter">*</span></label>
+                    <input id="put-hire-date" class="form-control" type="date" required />
+                    <br>
+                    <label for="put-birth-date" class="form-label">Fecha de Nacimiento<span
+                            class="highlight-letter">*</span></label>
+                    <!-- Corrijo id: antes era put-birth_datee -->
+                    <input id="put-birth-date" class="form-control" type="date" required />
+                    <br>
+                    <button type="submit" class="btn btn-info">Actualizar</button>
+                </form>
+                <div>
+                    <h5 id="put-result" class="bg-dark text-success" style="display: none;">Empleado actualizado
+                        exitosamente.</h5>
+                </div>
+            </div>
+
+            <!-- BORRAR -->
+            <div id="content4" class="tab-content bg-dark text-white">
+                <h5>Inserta el número del empleado que quieres eliminar.</h5>
+                <br>
+                <form id="delete-form" class="mb-3">
+                    <label for="delete-emp_no" class="form-label">Número de Empleado<span
+                            class="highlight-letter">*</span></label>
+                    <input id="delete-emp_no" class="form-control" type="text" placeholder="Por Ejemplo: 10000"
+                        required />
+                    <br>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+                <div id="delete-confirm-prompt" style="display: none;" class="delete-confirm-prompt bg-dark">
+                    <span>¿Estás seguro de que deseas eliminar
+                        este registro? Esta
+                        acción no se puede deshacer.</span>
+
+                    <button id="delete-confirm-yes" class="btn btn-danger btn-sm">Sí, eliminar</button>
+                    <button id="delete-confirm-no" class="btn btn-secondary btn-sm">Cancelar</button>
+
+                </div>
+                <div>
+                    <h5 id="delete-result" class="bg-dark text-success" style="display: none;">Empleado eliminado
+                        exitosamente.</h5>
+                </div>
+            </div>
+
+            <br>
+        </div>
+
+        <!--Easter Egg. ¡Gracias por las clases, profe!-->
+        <div class="container triple-segoviano">
+            <br>
+            <img src="/img/triplesegoviano.jpg" alt="Triple Segoviano" class="img-fluid mx-auto d-block"
+                style="max-height: 200px;">
+            <br>
+            <h2 class="text-center">Dirección: Triple Segoviano</h2>
+        </div>
+    </div>
+
+</body>
+
+</html>

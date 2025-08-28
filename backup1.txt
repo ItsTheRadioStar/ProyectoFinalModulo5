@@ -1,0 +1,85 @@
+const mysql = require('mysql2');
+
+const db_con = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: '0000',
+    database: 'employees',
+    charset: 'utf8mb4_general_ci'
+});
+
+/*
+const qSelect = `SELECT * FROM employees LIMIT 10`;
+const qName = `SELECT first_name FROM employees LIMIT 10`;*/
+
+//Función para realizar consultas de ejemplo; se dejarán en el código a modo de referencia, ya que el enfoque del proyecto es 
+
+/*async function sampleQueries() {
+    try {
+        await db_con.promise().connect();
+        console.log("Conexión exitosa a la base de datos");
+
+        const [r1] = await db_con.promise().query(qSelect);
+        console.log("\n== Primeros 10 Registros de 'Employees' ==");
+        console.table(r1);
+
+        const [r2] = await db_con.promise().query(qName);
+        console.log("\n== Primeros 10 Nombres ==");
+        console.table(r2);
+
+    } catch (err) {
+        console.log("Error al conectarse a la base de datos:", err);
+    } finally {
+        db_con.end();
+    }
+};*/
+
+const selectQuery = async (emp_no) => {
+    try {
+        const selectSQL = `SELECT * FROM employees WHERE emp_no = ?`;
+        const [rows] = await db_con.promise().query(selectSQL, [emp_no]);
+        if (rows.length > 0) {
+            console.log("Registro encontrado:", rows[0]);
+        } else {
+            console.log("No se encontró ningún registro con el ID proporcionado.");
+        }
+    } catch (err) {
+        console.log("Error al realizar la consulta:", err);
+    }
+}
+
+const insertQuery = async (emp_no, birth_date, first_name, last_name, gender, hire_date) => {
+    try {
+        const checkSQL = `SELECT emp_no FROM employees WHERE emp_no = ?`;
+        const [rows] = await db_con.promise().query(checkSQL, [emp_no]);
+        if (rows.length > 0) {
+            console.log("El emp_no ya existe. No se puede insertar.");
+            return;
+        }
+        const insertSQL = `INSERT INTO employees (emp_no, birth_date, first_name, last_name, gender, hire_date) VALUES (?, ?, ?, ?, ?, ?)`;
+        const [result] = await db_con.promise().query(insertSQL, [emp_no, birth_date, first_name, last_name, gender, hire_date]);
+        console.log("Registro insertado con éxito:", result);
+    } catch (err) {
+        console.log("Error al insertar el registro:", err);
+    }
+}
+
+const updateQuery = async (emp_no, birth_date, first_name, last_name, gender, hire_date) => {
+    try {
+        const updateSQL = `UPDATE employees SET birth_date = ?, first_name = ?, last_name = ?, gender = ?, hire_date = ? WHERE emp_no = ?`;
+        const [result] = await db_con.promise().query(updateSQL, [birth_date, first_name, last_name, gender, hire_date]);
+        console.log("Registro actualizado con éxito:", result);
+    } catch (err) {
+        console.log("Error al actualizar el registro:", err);
+    }
+}
+
+const deleteQuery = async (id) => {
+    try {
+        const deleteSQL = `DELETE FROM employees WHERE emp_no = ?`;
+        const [result] = await db_con.promise().query(deleteSQL, [emp_no]);
+        console.log("Registro eliminado con éxito:", result);
+    } catch (err) {
+        console.log("Error al eliminar el registro:", err);
+    }
+}
