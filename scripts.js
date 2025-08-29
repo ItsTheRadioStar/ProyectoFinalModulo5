@@ -298,7 +298,7 @@ function toggleDelete() {
             if (res.ok) {
                 await res.json();
                 deleteForm.reset();
-                deleteResult.textContent = 'Empleado actualizado exitosamente.';
+                deleteResult.textContent = 'Empleado eliminado exitosamente.';
                 deleteResult.style.display = 'block';
                 deleteResult.classList.remove('fade-out');
                 setTimeout(() => {
