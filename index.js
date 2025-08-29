@@ -1,3 +1,4 @@
+//Importación de módulos necesarios
 
 const path = require('path');
 const express = require('express');
@@ -6,6 +7,8 @@ const mysql = require('mysql2');
 const app = express();
 app.use(express.json());
 app.use(express.static(__dirname));
+
+//Conexión a la base de datos MySQL con un pool 
 
 const db_con = mysql.createPool({
     host: 'localhost',
@@ -41,11 +44,16 @@ const qName = `SELECT first_name FROM employees LIMIT 10`;*/
     }
 };*/
 
+//Establecer una ruta estática para servir el archivo HTML
+
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+//Endpoints para manejar conexiones CRUD a la base de datos 'employees'
 
+
+//GET
 app.get('/employees/:emp_no', async (req, res) => {
     const emp_no = req.params.emp_no;
     try {
@@ -61,6 +69,7 @@ app.get('/employees/:emp_no', async (req, res) => {
     }
 });
 
+//POST
 app.post('/employees', async (req, res) => {
     const { emp_no, birth_date, first_name, last_name, gender, hire_date } = req.body;
     try {
@@ -77,6 +86,7 @@ app.post('/employees', async (req, res) => {
     }
 });
 
+//PUT
 app.put('/employees/:emp_no', async (req, res) => {
     const emp_no = req.params.emp_no;
     const { birth_date, first_name, last_name, gender, hire_date } = req.body;
@@ -89,6 +99,7 @@ app.put('/employees/:emp_no', async (req, res) => {
     }
 });
 
+//DELETE
 app.delete('/employees/:emp_no', async (req, res) => {
     const emp_no = req.params.emp_no;
     try {
@@ -100,6 +111,7 @@ app.delete('/employees/:emp_no', async (req, res) => {
     }
 });
 
+//Iniciar el servidor en el puerto 3000
 app.listen(3000, () => {
     console.log('Servidor Express escuchando en el puerto 3000');
 });
